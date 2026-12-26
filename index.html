@@ -78,7 +78,7 @@ nav .w{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-colu
 .vg{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px;align-items:center;min-height:52px;padding:4px 0;font-size:16px;color:var(--ink)}.vg select{margin:0}
 .vinvia{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:22px 0}.vnomi{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .vist li{margin-bottom:12px}.vsch{background:var(--soft);border-radius:8px;padding:14px;margin-top:10px}.li.vp{grid-template-columns:84px 1fr auto;align-items:center}.vsi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.vsi label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;color:var(--ink)}.vsi input{width:22px;min-height:22px;flex:none}
-.vm{margin-top:6px;max-width:260px;font-size:15px}.solovoto footer{display:none}
+.li.vsu{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.vm{margin-top:6px;max-width:260px;font-size:15px}.solovoto footer{display:none}
 </style></head><body>
 <div id="bg" aria-hidden="true"></div>
 <header><div class="w"><div><h1>da Chef Michel</h1><div class="luogo">Chamonix-Mont Blanc</div><div id="sub">29 dicembre – 6 gennaio</div></div><label><span>Persone a&nbsp;tavola</span><input id="ppl" inputmode="numeric"></label></div><div class="sky" role="img" aria-label="Aiguille du Midi con il Monte Bianco alle spalle"></div><div class="cloth"></div></header>
@@ -308,17 +308,25 @@ const vapi=async b=>{const r=await fetch(vurl(),{...(b?{method:'POST',body:JSON.
 const vguaio=e=>e.noto?e.message:'Non riesco a collegarmi al servizio dei voti: controlla la connessione e riprova.';
 const vinizio=()=>Date.now()<VFINE;
 const vpiatti=()=>{const no=set2().no||[];return vals('recipes').filter(r=>['primo','secondo'].includes(kd(r))&&!no.includes(r.id)).sort((a,b)=>a.name.localeCompare(b.name))};
-const vid=k=>{if(!k.startsWith('p:'))return k;const r=vals('recipes').find(r=>r.name.trim().toLowerCase()===k.slice(2));return r?r.id:k};
-const vnome=k=>k.startsWith('p:')?k[2].toUpperCase()+k.slice(3)+' (proposta)':S.recipes[k]?.name||'Ricetta eliminata';
+/* Una ricetta suggerita ha codice "sug-nome": uguale per tutti, anche se scritta con maiuscole o accenti diversi. */
+const vsug=t=>'sug-'+slug(t).slice(0,50);
+const vid=k=>{if(k.startsWith('p:'))k=vsug(k.slice(2));if(!k.startsWith('sug-'))return k;const r=vals('recipes').find(r=>r.sug===k||vsug(r.name)===k);return r?r.id:k};
+const vtesto=k=>{const p=Object.keys(vd?.piatti||{}).find(x=>x.startsWith('p:')&&vsug(x.slice(2))===k),t=p?p.slice(2):k.slice(4).replace(/-/g,' ');return t.charAt(0).toUpperCase()+t.slice(1)};
+const vnome=k=>k.startsWith('sug-')?vtesto(k):S.recipes[k]?.name||'Ricetta eliminata';
+const vvia=k=>(set2().via||[]).includes(k);
+/* Suggerite dagli amici e non ancora diventate ricette. */
+const vsuggerite=()=>[...new Set(Object.keys(vd?.piatti||{}).map(vid))].filter(k=>k.startsWith('sug-')&&k.length>4&&!vvia(k)).sort((a,b)=>vnome(a).localeCompare(vnome(b)));
 const vlungo=d=>dl(d,{weekday:'long',day:'numeric',month:'long'});
 let vd=null,vmsg='',vcar=false,vult=0;
 async function vleggi(f){if(!vurl()||vcar||(!f&&Date.now()-vult<45000))return;vcar=true;try{vd=await vchiedi();vmsg=''}catch(e){vmsg=vguaio(e);if(e.noto)vno?.()}vcar=false;vult=Date.now();if(VT.includes(tab))draw()}
 /* Punti: 10 al primo posto, 9 al secondo e così via. */
-const vpunti=()=>{const o={};Object.entries(vd?.piatti||{}).forEach(([k,[p,n]])=>{const q=o[vid(k)]??=[0,0];q[0]+=p;q[1]+=n});return Object.entries(o).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||vnome(a[0]).localeCompare(vnome(b[0])))};
-const vtab=(chi,sotto)=>{const l=vpunti();return l.length?`<ol class="vcl">${l.map(([k,[p,n]],i)=>`<li><span class="vn">${i+1}</span><div><b>${esc(vnome(k))}</b><div class="m">${n===1?'1 voto':n+' voti'}${chi?.(k)||''}</div>${sotto?.(k)||''}</div><span class="q">${p} punti</span></li>`).join('')}</ol><p class="m">Ogni classifica dà 10 punti al primo piatto, 9 al secondo e così via.</p>`:`<p>${vd?'Ancora nessun voto.':vmsg?esc(vmsg):'Carico la classifica…'}</p>`};
+const vpunti=()=>{const o={};Object.entries(vd?.piatti||{}).forEach(([k,[p,n]])=>{const q=o[vid(k)]??=[0,0];q[0]+=p;q[1]+=n});return Object.entries(o).filter(([k,q])=>q[1]&&!vvia(k)).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||vnome(a[0]).localeCompare(vnome(b[0])))};
+const vtab=(chi,sotto)=>{const l=vpunti();return l.length?`<ol class="vcl">${l.map(([k,[p,n]],i)=>`<li><span class="vn">${i+1}</span><div><b>${esc(vnome(k))}</b><div class="m">${k.startsWith('sug-')?'Suggerita · ':''}${n===1?'1 voto':n+' voti'}${chi?.(k)||''}</div>${sotto?.(k)||''}</div><span class="q">${p} punti</span></li>`).join('')}</ol><p class="m">Ogni classifica dà 10 punti al primo piatto, 9 al secondo e così via.</p>`:`<p>${vd?'Ancora nessun voto.':vmsg?esc(vmsg):'Carico la classifica…'}</p>`};
 const VT=['voto','classifica'];let vio=vjs(VK,{}),vpin='',vatt=false;const vno=null,vchiedi=()=>vapi();
 const vtieni=()=>vput(VK,vio),vb=()=>vio.bozza??={rank:[],sug:''};
-const vok=k=>k==='proposta'?!!vb().sug:!!S.recipes[k];
+const vok=k=>k==='proposta'?!!vb().sug:k.startsWith('sug-')?!vvia(k):!!S.recipes[k];
+/* La propria proposta si vota come 'proposta': non va ripetuta tra quelle degli altri. */
+const vmia=()=>[vb().sug,vio.inviata].filter(Boolean).map(vsug);
 const ventra=()=>{if(!vd)return`<p>${vmsg?esc(vmsg):'Carico i nomi…'}</p>${vmsg?'<button data-a="vriprova">Riprova</button>':''}`;
   if(!vio.nome||!vd.nomi.some(x=>x.n===vio.nome))return`<h2>Chi sei?</h2><p>Tocca il tuo nome per votare le cene.</p>${vd.nomi.length?`<div class="vnomi">${vd.nomi.map(x=>`<button data-a="vnome" data-id="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`:'<p>Chef Michel non ha ancora inserito i nomi: riprova più tardi.</p>'}`;
   const g=vd.nomi.find(x=>x.n===vio.nome).pin;return`<h2>Ciao ${esc(vio.nome)}</h2><p>${g?'Scrivi il tuo PIN.':'Scegli un PIN di 4 cifre: ti serve per ritrovare il tuo voto da un altro telefono.'}</p><form data-form="vpin" class="row"><input id="vp" data-d inputmode="numeric" autocomplete="off" maxlength="4" style="width:120px" aria-label="PIN di 4 cifre" required><button class="go"${vatt?' disabled':''}>Entra</button><button type="button" class="tx" data-a="vesci">Non sono io</button></form>${vmsg?`<p role="alert"><b>${esc(vmsg)}</b></p>`:''}`};
@@ -326,13 +334,13 @@ const vinvia=(per,o)=>`<div class="vinvia"><button class="go" data-a="vinvia" da
 const vchi=()=>`<p class="m">Voti come <b>${esc(vio.nome)}</b> <button class="tx" data-a="vesci">Cambia nome</button></p>`;
 const VV={
 voto(){vleggi();if(!vio.pin)return ventra();
-  const b=vb(),r=b.rank.filter(vok),nm=k=>k==='proposta'?b.sug:S.recipes[k].name,P=vpiatti().filter(x=>!r.includes(x.id));
+  const b=vb(),r=b.rank.filter(vok),nm=k=>k==='proposta'?b.sug:vnome(vid(k)),R=r.map(k=>vid(k==='proposta'?'p:'+b.sug:k)),P=vpiatti().filter(x=>!R.includes(x.id)),G=vsuggerite().filter(k=>!R.includes(k)&&!vmia().includes(k));
   return`<h2>Vota le cene</h2><p>Hai tempo fino a martedì 29 dicembre alle 12.</p>${vchi()}
   <h3>1. La tua classifica</h3><p class="m">Tocca i piatti che ti piacciono, dal preferito in giù. Al massimo 10.</p>
   ${r.length?`<ol class="vcl">${r.map((k,i)=>`<li><span class="vn">${i+1}</span><b>${esc(nm(k))}</b><span class="vf"><button data-a="vsu" data-id="${esc(k)}" aria-label="Sposta su ${esc(nm(k))}"${i?'':' disabled'}>↑</button><button data-a="vgiu" data-id="${esc(k)}" aria-label="Sposta giù ${esc(nm(k))}"${i<r.length-1?'':' disabled'}>↓</button><button data-a="vtogli" data-id="${esc(k)}" aria-label="Togli ${esc(nm(k))}">✕</button></span></li>`).join('')}</ol>`:''}
-  ${r.length>=10?'<p class="m">Hai già scelto 10 piatti: togline uno per cambiarlo.</p>':[['primo','Primi'],['secondo','Secondi']].map(([k,t])=>{const l=P.filter(x=>kd(x)===k);return l.length?`<div class="vk">${t}</div><div class="row">${l.map(x=>`<button data-a="vpiu" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}).join('')}
-  <h3>2. Proponi una ricetta</h3><p class="m">Facoltativo: una sola, che non sia già in elenco.</p>
-  ${b.sug?`<div class="row"><b>${esc(b.sug)}</b>${r.includes('proposta')||r.length>=10?'':'<button data-a="vpiu" data-id="proposta">Metti in classifica</button>'}<button class="tx" data-a="vsugno">Togli</button></div>`:`<form class="row" data-form="vsug"><input id="v-sug" data-d maxlength="60" placeholder="Per esempio: fonduta" aria-label="La tua proposta" style="flex:1 1 200px;width:auto" required><button>Proponi</button></form>`}
+  ${r.length>=10?'<p class="m">Hai già scelto 10 piatti: togline uno per cambiarlo.</p>':(G.length?`<div class="vk">Suggerite dagli amici</div><div class="row">${G.map(k=>`<button data-a="vpiu" data-id="${esc(k)}">${esc(vnome(k))}</button>`).join('')}</div>`:'')+[['primo','Primi'],['secondo','Secondi']].map(([k,t])=>{const l=P.filter(x=>kd(x)===k);return l.length?`<div class="vk">${t}</div><div class="row">${l.map(x=>`<button data-a="vpiu" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}).join('')}
+  <h3>2. Suggerisci una ricetta</h3><p class="m">Facoltativo: una sola. Dopo l’invio la potranno votare anche gli altri.</p>
+  ${b.sug?`<div class="row"><b>${esc(b.sug)}</b>${r.includes('proposta')||r.length>=10?'':'<button data-a="vpiu" data-id="proposta">Metti in classifica</button>'}<button class="tx" data-a="vsugno">Togli</button></div>`:`<form class="row" data-form="vsug"><input id="v-sug" data-d maxlength="60" placeholder="Per esempio: fonduta" aria-label="La tua proposta" style="flex:1 1 200px;width:auto" required><button>Suggerisci</button></form>`}
   ${vinvia('inizio',b)}`},
 classifica(){vleggi();return`<div class="row sp"><h2>I piatti più votati</h2><button class="tx" data-a="vriprova">Aggiorna</button></div>${vd?`<p class="m">${vd.votanti===1?'Ha votato 1 persona.':'Hanno votato '+vd.votanti+' persone.'}</p>`:''}${vinizio()?'':'<p>Il voto è chiuso: ora Chef Michel decide il calendario.</p>'}${vtab()}`}
 };
@@ -344,12 +352,12 @@ Object.assign(A,{vriprova:()=>{vmsg='';vleggi(true);draw()},vnome:n=>{vio={nome:
 vpiu:k=>{const l=vb().rank=vb().rank.filter(vok);if(l.length<10&&!l.includes(k))l.push(k);vcambia('inizio')},vtogli:k=>{vb().rank=vb().rank.filter(x=>x!==k);vcambia('inizio')},vsu:k=>vsposta(k,-1),vgiu:k=>vsposta(k,1),
 vsugno:()=>{const b=vb();b.sug='';b.rank=b.rank.filter(x=>x!=='proposta');vcambia('inizio')},
 vinvia:async per=>{if(vatt)return;const o=vb();if(!o.rank.some(vok)&&!o.sug)return toast('Scegli almeno un piatto');
-  vatt=true;vmsg='';o.mod=0;draw();try{const r=await vapi({a:'vota',nome:vio.nome,pin:vio.pin,per,rank:(o.rank||[]).filter(vok),sug:o.sug});o.t=r.t;vd=r.tutti;vult=Date.now();toast('Voto inviato. Grazie!')}catch(e){o.mod=1;vmsg=vguaio(e);if(/PIN|Nome/.test(e.message)&&e.noto)delete vio.pin}
+  vatt=true;vmsg='';o.mod=0;draw();try{const r=await vapi({a:'vota',nome:vio.nome,pin:vio.pin,per,rank:(o.rank||[]).filter(vok),sug:o.sug});o.t=r.t;vio.inviata=o.sug;vd=r.tutti;vult=Date.now();toast('Voto inviato. Grazie!')}catch(e){o.mod=1;vmsg=vguaio(e);if(/PIN|Nome/.test(e.message)&&e.noto)delete vio.pin}
   vatt=false;vtieni();draw()}});
 F.vpin=async()=>{const pin=$('vp').value.trim();if(!/^\d{4}$/.test(pin)){vmsg='Il PIN è di 4 cifre';return draw()}if(vatt)return;vatt=true;vmsg='';draw();
-  try{const r=await vapi({a:'entra',nome:vio.nome,pin}),i=r.miei.inizio;vio.pin=pin;if(i)vio.bozza={rank:i.rank,sug:i.sug,t:i.t};drafts.vp='';if($('vp'))$('vp').value='';vtieni()}catch(e){vmsg=vguaio(e)}vatt=false;draw()};
-F.vsug=()=>{const t=$('v-sug').value.replace(/\s+/g,' ').trim();if(!t)return;const g=vals('recipes').find(r=>r.name.trim().toLowerCase()===t.toLowerCase());if(g&&vpiatti().some(x=>x.id===g.id))return toast('C’è già in elenco: toccala nella classifica');vb().sug=t;drafts['v-sug']='';$('v-sug').value='';vcambia('inizio')};
-setInterval(()=>{if(ready&&!document.hidden&&tab==='classifica')vleggi()},60000);
+  try{const r=await vapi({a:'entra',nome:vio.nome,pin}),i=r.miei.inizio;vio.pin=pin;vio.inviata=i?.sug||'';if(i)vio.bozza={rank:i.rank,sug:i.sug,t:i.t};drafts.vp='';if($('vp'))$('vp').value='';vtieni()}catch(e){vmsg=vguaio(e)}vatt=false;draw()};
+F.vsug=()=>{const t=$('v-sug').value.replace(/\s+/g,' ').trim();if(!t)return;const g=vals('recipes').find(r=>r.name.trim().toLowerCase()===t.toLowerCase());if(g&&vpiatti().some(x=>x.id===g.id))return toast('C’è già in elenco: toccala nella classifica');const k=vsug(t),b=vb();if(k==='sug-')return toast('Scrivi il nome di un piatto');if(vsuggerite().includes(k)&&!vmia().includes(k))return toast('L’ha già suggerita qualcuno: la trovi tra le suggerite dagli amici');b.sug=t;b.rank=b.rank.filter(vok).filter(x=>x!==k&&x!=='proposta');if(b.rank.length<10)b.rank.push('proposta');drafts['v-sug']='';$('v-sug').value='';vcambia('inizio')};
+setInterval(()=>{if(ready&&!document.hidden&&VT.includes(tab))vleggi()},60000);
 hash();
 window.__test={compute,S,num,need,A,CH,draw};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
