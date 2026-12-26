@@ -1,0 +1,924 @@
+{
+ "recipes": {
+  "amatriciana": {
+   "base": 13,
+   "ing": [
+    "Pasta corta|1560|g|d",
+    "Pomodori pelati|1462|g|d",
+    "Guanciale|731|g|s",
+    "Pecorino romano|244|g|s",
+    "Peperoncino|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pasta all'amatriciana",
+   "notes": "Guanciale rosolato senza olio, pecorino a fuoco spento.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-bucatini-allamatriciana/"
+  },
+  "anatra": {
+   "base": 13,
+   "ing": [
+    "Petto d'anatra|2800|g|m",
+    "Arance|8|pz|o",
+    "Miele|160|g|d",
+    "Salsa di soia|160|ml|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Petto d'anatra in agrodolce",
+   "notes": "Circa 200 g di anatra a testa, contando petti da 350 g. Salsa di arancia, miele e soia: dosi da confermare.",
+   "ok": false,
+   "url": "https://www.cucchiaio.it/ricetta/petto-d-anatra-marinato-cannolo-di-fegato-e-salsa-alla-pechinese/"
+  },
+  "arrosto": {
+   "base": 13,
+   "ing": [
+    "Magatello di vitello|2600|g|m",
+    "Vino bianco da cucina|650|ml|b",
+    "Aglio|16|g|o",
+    "Brodo di manzo|812|ml|d",
+    "Alloro e rosmarino|1|q.b.|o",
+    "Salvia|1|q.b.|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Arrosto di vitello al forno",
+   "notes": "Rosolare, sfumare, poi forno a 200 °C per 60-75 minuti nell'originale da 800 g. Riposo 10 minuti.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/arrosto-di-vitello-al-forno/"
+  },
+  "banana": {
+   "base": 13,
+   "ing": [
+    "Banane mature|6|pz|o",
+    "Farina|500|g|d",
+    "Zucchero di canna|500|g|d",
+    "Uova|6|pz|l",
+    "Latte|260|ml|l",
+    "Olio di semi|1|q.b.|d",
+    "Lievito per dolci|2|pz|d",
+    "Bicarbonato|1|q.b.|d"
+   ],
+   "kind": "dolce",
+   "name": "Banana bread",
+   "notes": "Dose doppia dell'originale, per 2 stampi da plumcake. 170 °C per 45-50 minuti.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-pane-banana/"
+  },
+  "brasato": {
+   "base": 13,
+   "ing": [
+    "Cappello del prete|2600|g|m",
+    "Barolo o altro rosso corposo|1950|ml|b",
+    "Patate|1170|g|o",
+    "Cipolle|390|g|o",
+    "Carote|260|g|o",
+    "Sedano|156|g|o",
+    "Aglio|13|g|o",
+    "Brodo vegetale|1300|ml|d",
+    "Burro|78|g|l",
+    "Alloro e rosmarino|1|q.b.|o",
+    "Salvia|1|q.b.|o",
+    "Chiodi di garofano, ginepro, cannella|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Brasato al vino",
+   "notes": "Oltre 3 ore di cottura. Patate novelle dentro nell'ultima mezz'ora.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-brasato-barolo/"
+  },
+  "canederli": {
+   "base": 13,
+   "ing": [
+    "Pane raffermo|975|g|p",
+    "Speck|487.5|g|s",
+    "Cipolle|243.75|g|o",
+    "Uova|9.75|pz|l",
+    "Latte|487.5|ml|l",
+    "Burro|97.5|g|l",
+    "Farina|97.5|g|d",
+    "Prezzemolo|0.975|pz|o",
+    "Erba cipollina|0.975|pz|o",
+    "Brodo di manzo|6500|ml|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Canederli in brodo",
+   "notes": "Dosi aumentate di metà rispetto all'originale: circa 29 canederli da 100 g per 13 persone. Riposo dell'impasto 30 minuti, cottura 10-12 minuti (qualcosa in più se sono grandi). Prova prima con uno.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-canederli-speck-brodo/"
+  },
+  "ceci": {
+   "base": 13,
+   "ing": [
+    "Ceci in barattolo|3120|g|d",
+    "Pasta|1560|g|d",
+    "Pomodori|1300|g|o",
+    "Aglio|26|g|o",
+    "Brodo vegetale|5200|ml|d",
+    "Pane|975|g|p",
+    "Alloro e rosmarino|1|q.b.|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pasta e ceci",
+   "notes": "Con ceci in barattolo: veloce, ma conta il tempo di portare a bollore il brodo. 120 g di pasta a testa, con ceci e brodo in proporzione. Il peso dei ceci comprende il liquido del barattolo. Pane aggiunto.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-pasta-ceci-rosmarino-pomodoro-fresco/"
+  },
+  "cinnamon": {
+   "base": 13,
+   "ing": [
+    "Farina Manitoba|368|g|d",
+    "Latte|87|ml|l",
+    "Uova|7|pz|l",
+    "Lievito di birra fresco|13|g|l",
+    "Burro|249|g|l",
+    "Zucchero|32|g|d",
+    "Zucchero di canna|130|g|d",
+    "Zucchero a velo|16|g|d",
+    "Miele|16|g|d",
+    "Cannella|8|g|d",
+    "Arance|1|pz|o"
+   ],
+   "kind": "dolce",
+   "name": "Cinnamon rolls",
+   "notes": "Uno a testa: con 13 persone ne vengono 13. L'impasto riposa una notte in frigo: va fatto la sera prima. La mattina formare, 2 ore di lievitazione, poi 170 °C per 15-20 minuti. Per 13, nell'impasto vanno 92 g di tuorli e 92 g di uova intere.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/cinnamon-rolls/"
+  },
+  "colazione": {
+   "base": 13,
+   "ing": [
+    "Uova|10|pz|l",
+    "Pane|1000|g|p",
+    "Burro|180|g|l",
+    "Marmellata|180|g|d",
+    "Yogurt|1000|g|l",
+    "Muesli|380|g|d",
+    "Frutta|1600|g|o",
+    "Wurstel|300|g|s",
+    "Miele|120|g|d",
+    "Caffè|200|g|d",
+    "Tè|9|pz|d",
+    "Latte|1500|ml|l",
+    "Zucchero|50|g|d"
+   ],
+   "kind": "colazione",
+   "name": "Colazione",
+   "notes": "Dosi per una mattina.",
+   "ok": false
+  },
+  "cotechino": {
+   "base": 13,
+   "ing": [
+    "Cotechino|975|g|m",
+    "Lenticchie secche|650|g|d",
+    "Cipolle|244|g|o",
+    "Sedano|195|g|o",
+    "Burro|32|g|l",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Cotechino e lenticchie",
+   "notes": "Mezza porzione a testa, perché è l'assaggio di mezzanotte: l'originale è per 4. Circa 2 ore, meno se precotto.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-cotechino-lenticchie/"
+  },
+  "crostata": {
+   "base": 13,
+   "ing": [
+    "Farina|600|g|d",
+    "Zucchero|300|g|d",
+    "Burro|200|g|l",
+    "Uova|4|pz|l",
+    "Marmellata|700|g|d",
+    "Lievito per dolci|1|pz|d",
+    "Vaniglia|1|pz|d"
+   ],
+   "kind": "dolce",
+   "name": "Crostate alla marmellata",
+   "notes": "Dose doppia dell'originale, per 2 stampi da 22 cm. Frolla in frigo 30 minuti, poi 180 °C statico per 30-35 minuti.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-crostata-marmellata/"
+  },
+  "curry": {
+   "base": 13,
+   "ing": [
+    "Petto di pollo|2600|g|m",
+    "Latte di cocco|1625|ml|d",
+    "Riso basmati|975|g|d",
+    "Cipollotti|7|pz|o",
+    "Aglio|39|g|o",
+    "Curry in polvere|65|g|d",
+    "Aceto di riso o di mele|325|ml|d",
+    "Coriandolo fresco|1|pz|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Pollo al curry con riso",
+   "notes": "Pollo rosolato con spezie e cipollotto, poi 20-25 minuti nel latte di cocco. Riso basmati aggiunto, 75 g a testa.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/pollo-curry-facile/"
+  },
+  "fagioli": {
+   "base": 13,
+   "ing": [
+    "Borlotti in scatola|3120|g|d",
+    "Maltagliati freschi all'uovo|1560|g|d",
+    "Polpa di pomodoro|433|g|d",
+    "Prosciutto crudo|260|g|s",
+    "Aglio|43|g|o",
+    "Salvia|1|q.b.|o",
+    "Pane|975|g|p",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pasta e fagioli",
+   "notes": "Con borlotti in scatola, circa 40 minuti. 120 g di pasta a testa. Borlotti: 240 g a testa compreso il liquido, dose stimata come per i ceci. Pane aggiunto.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-pasta-fagioli-veloce/"
+  },
+  "finocchi": {
+   "base": 13,
+   "ing": [
+    "Finocchi|9|pz|o",
+    "Arance|9|pz|o",
+    "Semi di girasole|87|g|d",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Insalata di finocchi e arance",
+   "notes": "Finocchi affettati sottili, arance pelate a vivo. Porzione da contorno, circa due terzi di finocchio e di arancia a testa.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/insalata-di-finocchi-e-arance/"
+  },
+  "frittata": {
+   "base": 13,
+   "ing": [
+    "Uova|20|pz|l",
+    "Patate|1625|g|o",
+    "Fontina|325|g|s",
+    "Cipolle|488|g|o",
+    "Prezzemolo|1|pz|o",
+    "Noce moscata|1|q.b.|d",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Frittata di patate ",
+   "notes": "Patate lessate prima. Insalata e pane aggiunti.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-frittata-patate/"
+  },
+  "funghi": {
+   "base": 13,
+   "ing": [
+    "Funghi freschi|1517|g|o",
+    "Aglio|22|g|o",
+    "Prezzemolo|1|pz|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Funghi trifolati",
+   "notes": "L'originale usa metà finferli e metà pleurotus. Fuoco vivace, sale solo alla fine.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-funghi-trifolati/"
+  },
+  "goulash": {
+   "base": 13,
+   "ing": [
+    "Manzo da spezzatino|2925|g|m",
+    "Patate|2600|g|o",
+    "Passata di pomodoro|1300|g|d",
+    "Peperoni|1625|g|o",
+    "Cipolle|488|g|o",
+    "Aglio|16|g|o",
+    "Paprika affumicata|46|g|d",
+    "Farina|65|g|d",
+    "Pane|975|g|p",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Goulash con patate",
+   "notes": "Circa un'ora e mezza. Patate dentro negli ultimi 30-40 minuti: il sito lo suggerisce, la dose (200 g a testa) è una stima, come il pane.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-gulasch-manzo/"
+  },
+  "guancia": {
+   "base": 13,
+   "ing": [
+    "Guancia di manzo|3250|g|m",
+    "Vino rosso da cucina|1300|ml|b",
+    "Marsala secco|162|ml|b",
+    "Cipolle|975|g|o",
+    "Carote|650|g|o",
+    "Aglio|32|g|o",
+    "Burro|65|g|l",
+    "Frutti di bosco surgelati|488|g|o",
+    "Miele|49|g|d",
+    "Alloro e rosmarino|1|q.b.|o",
+    "Chiodi di garofano, ginepro, cannella|1|q.b.|d",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Guancia di manzo ai frutti rossi",
+   "notes": "Circa 4 ore a fuoco basso, poi si filtra e frulla il fondo. Frutti di bosco e miele sono un'aggiunta per la salsa ai frutti rossi: uniscili al fondo alla fine.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/guancia-di-manzo-brasata-al-vino-rosso/"
+  },
+  "hamburger": {
+   "base": 13,
+   "ing": [
+    "Macinato di manzo|2600|g|m",
+    "Panini da hamburger|13|pz|p",
+    "Lattuga|2|pz|o",
+    "Pomodori|780|g|o",
+    "Cipolle|650|g|o",
+    "Cetrioli|3|pz|o",
+    "Ketchup|195|g|d",
+    "Insalata mista|1300|g|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Hamburger",
+   "notes": "200 g di carne a testa. Formaggio e bacon non sono nella ricetta.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/hamburger-di-manzo-classico/"
+  },
+  "insalata-mista": {
+   "base": 13,
+   "ing": [
+    "Insalata mista|1300|g|o",
+    "Pomodorini|650|g|o",
+    "Carote|488|g|o",
+    "Cetrioli|3|pz|o",
+    "Aceto|1|q.b.|d",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Insalata mista",
+   "notes": "Dosi stimate, circa 200 g di verdure a testa.",
+   "ok": false
+  },
+  "insalata-riso": {
+   "base": 13,
+   "ing": [
+    "Riso per insalate|975|g|d",
+    "Tonno|975|g|d",
+    "Pomodorini|731|g|o",
+    "Acciughe sott'olio|65|g|d",
+    "Olive nere|650|g|d",
+    "Prezzemolo|1|pz|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Insalata di riso",
+   "notes": "",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-insalata-riso/"
+  },
+  "lasagne": {
+   "base": 13,
+   "ing": [
+    "Macinato misto|1820|g|m",
+    "Pancetta|390|g|s",
+    "Farina|1300|g|d",
+    "Uova|9|pz|l",
+    "Spinaci|1040|g|o",
+    "Latte|1950|ml|l",
+    "Burro|429|g|l",
+    "Vino bianco da cucina|1300|ml|b",
+    "Passata di pomodoro|780|g|d",
+    "Concentrato di pomodoro|104|g|d",
+    "Cipolle|390|g|o",
+    "Carote|260|g|o",
+    "Sedano|156|g|o",
+    "Parmigiano o grana|390|g|s",
+    "Noce moscata|1|q.b.|d",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Lasagne alla bolognese",
+   "notes": "Sfoglia verde fatta in casa, circa 120 g a testa, con 140 g di macinato. Se la compri pronta, per 13 persone togli spinaci e uova, lascia solo 200 g di farina e metti 1,6 kg di sfoglia. Ragù 2 ore, meglio il giorno prima; forno 180 °C ventilato per circa 45 minuti, di più se le teglie sono grandi.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-lasagne-bolognese/"
+  },
+  "legumi": {
+   "base": 13,
+   "ing": [
+    "Pasta corta|1560|g|d",
+    "Lenticchie secche|682|g|d",
+    "Pancetta|520|g|s",
+    "Passata di pomodoro|520|g|d",
+    "Cipolle|780|g|o",
+    "Carote|520|g|o",
+    "Sedano|325|g|o",
+    "Brodo vegetale|5200|ml|d",
+    "Timo|1|q.b.|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pasta e lenticchie",
+   "notes": "120 g di pasta a testa, il resto in proporzione. Pasta cotta direttamente nel sugo.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/pasta-e-lenticchie/"
+  },
+  "padella": {
+   "base": 13,
+   "ing": [
+    "Zucchine|1733|g|o",
+    "Patate|1300|g|o",
+    "Peperoni|542|g|o",
+    "Pomodori|693|g|o",
+    "Cipolle|325|g|o",
+    "Basilico|1|pz|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Verdure in padella",
+   "notes": "Patate e cipolla per prime, poi zucchine, pomodori e crema di peperoni abbrustoliti. Porzione ridotta di un terzo, da contorno.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/padellata-di-verdure-con-peperoni-abbrustoliti/"
+  },
+  "pancake": {
+   "base": 13,
+   "ing": [
+    "Farina|325|g|d",
+    "Uova|3|pz|l",
+    "Latte|650|ml|l",
+    "Zucchero|49|g|d",
+    "Burro|32|g|l",
+    "Lievito per dolci|1|pz|d",
+    "Olio di semi|1|q.b.|d",
+    "Sciroppo d'acero|195|ml|d"
+   ],
+   "kind": "dolce",
+   "name": "Pancake",
+   "notes": "La pastella riposa 2 ore. Sciroppo d'acero aggiunto.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-pancake/"
+  },
+  "panini": {
+   "base": 13,
+   "ing": [
+    "Pane|2000|g|p",
+    "Salumi misti|900|g|s",
+    "Formaggio per panini|500|g|s",
+    "Pomodori|400|g|o",
+    "Insalata|1|pz|o"
+   ],
+   "kind": "colazione",
+   "name": "Panini per lo sci",
+   "notes": "",
+   "ok": false
+  },
+  "patate": {
+   "base": 13,
+   "ing": [
+    "Patate|2600|g|o",
+    "Aglio|26|g|o",
+    "Alloro e rosmarino|1|q.b.|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Patate al forno",
+   "notes": "Ammollo di 30 minuti in acqua fredda, poi 220 °C per 30-40 minuti.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/patate-al-forno-con-la-buccia/"
+  },
+  "pesto": {
+   "base": 13,
+   "ing": [
+    "Pasta corta|1560|g|d",
+    "Pesto|488|g|d",
+    "Pomodorini|1462|g|o",
+    "Pinoli|195|g|d",
+    "Basilico|1|pz|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pasta pesto e pomodorini",
+   "notes": "L'originale è una pasta fredda con anche mozzarella e olive verdi: qui le ho tolte, si può servire calda.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/pasta-fredda-con-pomodorini-pesto-e-mozzarella/"
+  },
+  "pizzoccheri": {
+   "base": 13,
+   "ing": [
+    "Farina di grano saraceno|1300|g|d",
+    "Farina|325|g|d",
+    "Verza|812|g|o",
+    "Patate|2275|g|o",
+    "Aglio|16|g|o",
+    "Burro|650|g|l",
+    "Casera|812|g|s",
+    "Parmigiano o grana|488|g|s",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pizzoccheri",
+   "notes": "Pasta fatta in casa, 125 g di farina a testa. Se li compri secchi, per 13 persone togli le due farine e metti 1,6 kg di pizzoccheri.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-pizzoccheri-teglio/"
+  },
+  "polenta": {
+   "base": 13,
+   "ing": [
+    "Farina da polenta|1300|g|d",
+    "Spuntature di maiale|1560|g|m",
+    "Salsicce|1300|g|m",
+    "Passata di pomodoro|2080|g|d",
+    "Cipolle|312|g|o",
+    "Sedano|130|g|o",
+    "Carote|208|g|o",
+    "Prezzemolo|1|pz|o",
+    "Peperoncino|1|q.b.|d",
+    "Pecorino romano|130|g|s",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Polenta, spuntature e salsicce",
+   "notes": "Sugo circa 2 ore a fuoco basso, polenta circa 50 minuti.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-polenta-spuntature-salsicce/"
+  },
+  "porri": {
+   "base": 13,
+   "ing": [
+    "Porri|7|pz|o",
+    "Patate|975|g|o",
+    "Farina|98|g|d",
+    "Burro|163|g|l",
+    "Latte|975|ml|l",
+    "Uova|7|pz|l",
+    "Brodo vegetale|1625|ml|d",
+    "Pane|325|g|p",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Vellutata di porri",
+   "notes": "Porri grandi. Delle uova si usano solo i tuorli, da unire a fuoco spento. Circa 45 minuti. Brodo e pane per i crostini sono dosi stimate.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/vellutata-di-porri/"
+  },
+  "raclette": {
+   "base": 13,
+   "ing": [
+    "Formaggio da raclette|2000|g|s",
+    "Patate|2600|g|o",
+    "Petto d'anatra|900|g|m",
+    "Manzo a fettine per pierrade|900|g|m",
+    "Petto di pollo|800|g|m",
+    "Salse per la carne|4|pz|d",
+    "Pane|800|g|p",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "secondo",
+   "name": "Raclette e pierrade",
+   "notes": "Pierrade di anatra, manzo e pollo, 200 g di carne a testa in tutto, più 150 g di formaggio: dosi stimate.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/raclette/"
+  },
+  "radicchio": {
+   "base": 13,
+   "ing": [
+    "Radicchio di Treviso|2600|g|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Radicchio al forno",
+   "notes": "In quarti, 180 °C per circa 15 minuti, girandolo.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/radicchio-al-forno/"
+  },
+  "ragu": {
+   "base": 13,
+   "ing": [
+    "Macinato di manzo|1365|g|m",
+    "Macinato di maiale|975|g|m",
+    "Pancetta|585|g|s",
+    "Cipolle|325|g|o",
+    "Carote|244|g|o",
+    "Sedano|130|g|o",
+    "Vino bianco da cucina|390|ml|b",
+    "Latte|780|ml|l",
+    "Passata di pomodoro|1560|g|d",
+    "Concentrato di pomodoro|162|g|d",
+    "Burro|65|g|l",
+    "Pasta lunga|1560|g|d",
+    "Parmigiano o grana|228|g|s",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Pasta al ragù",
+   "notes": "Almeno 2 ore di cottura lenta. Pasta e formaggio aggiunti: la ricetta riguarda solo il ragù.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-ragu-bolognese/"
+  },
+  "ratatouille": {
+   "base": 13,
+   "ing": [
+    "Melanzane|812|g|o",
+    "Zucchine|650|g|o",
+    "Pomodori|1040|g|o",
+    "Patate|1300|g|o",
+    "Peperoni|406|g|o",
+    "Porri|3|pz|o",
+    "Cipolle|122|g|o",
+    "Concentrato di pomodoro|65|g|d",
+    "Prezzemolo|0.5|pz|o",
+    "Basilico|0.5|pz|o",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "contorno",
+   "name": "Ratatouille al forno",
+   "notes": "Mezza porzione a testa, perché è un contorno: l'originale è per 4. Circa 50 minuti a 170 °C, coperta.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ratatouille/"
+  },
+  "risotto": {
+   "base": 13,
+   "ing": [
+    "Riso per risotti|1040|g|d",
+    "Porcini secchi|130|g|d",
+    "Speck|488|g|s",
+    "Scalogno|98|g|o",
+    "Brodo vegetale|3900|ml|d",
+    "Burro|65|g|l",
+    "Parmigiano o grana|130|g|s",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Risotto funghi e speck",
+   "notes": "È il risotto funghi e salsiccia del sito, con lo speck al posto della salsiccia.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/risotto-ai-funghi-e-salsiccia/"
+  },
+  "tiramisu": {
+   "base": 13,
+   "ing": [
+    "Mascarpone|867|g|l",
+    "Savoiardi|433|g|k",
+    "Zucchero a velo|325|g|d",
+    "Cioccolato fondente|433|g|k",
+    "Uova|9|pz|l",
+    "Caffè|54|g|d",
+    "Cacao amaro|22|g|d"
+   ],
+   "kind": "dolce",
+   "name": "Tiramisù",
+   "notes": "Da fare la mattina: almeno 3 ore in frigo. Uova crude.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-tiramisu/"
+  },
+  "zucca": {
+   "base": 13,
+   "ing": [
+    "Zucca|2275|g|o",
+    "Brodo vegetale|1625|ml|d",
+    "Scalogno|98|g|o",
+    "Salvia|1|q.b.|o",
+    "Parmigiano o grana|98|g|s",
+    "Amaretti|13|pz|k",
+    "Pane|325|g|p",
+    "Olio d'oliva|1|q.b.|d",
+    "Sale e pepe|1|q.b.|d"
+   ],
+   "kind": "primo",
+   "name": "Vellutata di zucca",
+   "notes": "Per 13 persone servono circa 1,6 kg di polpa pulita, cioè 2,3 kg con la buccia. Circa 20 minuti di cottura.",
+   "ok": true,
+   "url": "https://www.cucchiaio.it/ricetta/ricetta-vellutata-zucca/"
+  }
+ },
+ "meals": {
+  "c01": {
+   "date": "2027-01-01",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c02": {
+   "date": "2027-01-02",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c03": {
+   "date": "2027-01-03",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c04": {
+   "date": "2027-01-04",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c05": {
+   "date": "2027-01-05",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c06": {
+   "date": "2027-01-06",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c30": {
+   "date": "2026-12-30",
+   "people": 10,
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "c31": {
+   "date": "2026-12-31",
+   "recipe": "colazione",
+   "slot": "colazione"
+  },
+  "d03": {
+   "date": "2027-01-03",
+   "recipe": "pancake",
+   "slot": "colazione"
+  },
+  "d31": {
+   "date": "2026-12-31",
+   "recipe": "tiramisu",
+   "slot": "cena"
+  },
+  "fuori-2027-01-05": {
+   "date": "2027-01-05",
+   "recipe": "fuori",
+   "slot": "cena"
+  },
+  "my4t6xx7ggy7": {
+   "date": "2026-12-31",
+   "recipe": "finocchi",
+   "slot": "cena"
+  },
+  "my4ufvc5shal": {
+   "date": "2027-01-04",
+   "recipe": "polenta",
+   "slot": "cena"
+  },
+  "p01": {
+   "date": "2027-01-01",
+   "recipe": "pesto",
+   "slot": "pranzo"
+  },
+  "p02": {
+   "date": "2027-01-02",
+   "recipe": "panini",
+   "slot": "pranzo",
+   "trip": "2026-12-30"
+  },
+  "p03": {
+   "date": "2027-01-03",
+   "recipe": "panini",
+   "slot": "pranzo"
+  },
+  "p04": {
+   "date": "2027-01-04",
+   "recipe": "frittata",
+   "slot": "pranzo"
+  },
+  "p05": {
+   "date": "2027-01-05",
+   "recipe": "panini",
+   "slot": "pranzo"
+  },
+  "p30": {
+   "date": "2026-12-30",
+   "recipe": "panini",
+   "slot": "pranzo"
+  },
+  "p31": {
+   "date": "2026-12-31",
+   "recipe": "insalata-riso",
+   "slot": "pranzo"
+  },
+  "s01": {
+   "date": "2027-01-02",
+   "recipe": "raclette",
+   "slot": "cena",
+   "trip": "2026-12-30"
+  },
+  "s02a": {
+   "date": "2027-01-01",
+   "recipe": "pizzoccheri",
+   "slot": "cena"
+  },
+  "s03a": {
+   "date": "2027-01-03",
+   "recipe": "goulash",
+   "slot": "cena"
+  },
+  "s05a": {
+   "date": "2027-01-05",
+   "recipe": "lasagne",
+   "slot": "cena"
+  },
+  "s05b": {
+   "date": "2027-01-05",
+   "recipe": "ratatouille",
+   "slot": "cena"
+  },
+  "s29": {
+   "date": "2026-12-29",
+   "people": 10,
+   "recipe": "ceci",
+   "slot": "cena"
+  },
+  "s30": {
+   "date": "2026-12-30",
+   "recipe": "curry",
+   "slot": "cena"
+  },
+  "s31a": {
+   "date": "2026-12-31",
+   "recipe": "canederli",
+   "slot": "cena"
+  },
+  "s31b": {
+   "date": "2026-12-31",
+   "recipe": "guancia",
+   "slot": "cena"
+  },
+  "s31c": {
+   "date": "2026-12-31",
+   "recipe": "radicchio",
+   "slot": "cena"
+  },
+  "s31d": {
+   "date": "2026-12-31",
+   "recipe": "cotechino",
+   "slot": "cena"
+  }
+ },
+ "trips": {
+  "2026-12-29": {
+   "date": "2026-12-29"
+  },
+  "2026-12-30": {
+   "date": "2026-12-30"
+  },
+  "2027-01-02": {
+   "date": "2027-01-02"
+  },
+  "2027-01-04": {
+   "date": "2027-01-04"
+  }
+ },
+ "extras": {
+  "my4swifqp9vx": {
+   "done": 0,
+   "n": "Prezzemolo",
+   "q": 1,
+   "r": "o",
+   "trip": "2026-12-29",
+   "u": "pz"
+  }
+ },
+ "buys": {
+  "my4svx53qzt4": {
+   "at": 1798312592775,
+   "k": "alloro-e-rosmarino--q-b",
+   "n": "Alloro e rosmarino",
+   "q": 1,
+   "r": "o",
+   "trip": "2026-12-29",
+   "u": "q.b."
+  }
+ },
+ "stock": {},
+ "settings": {
+  "main": {
+   "from": "2026-12-29",
+   "people": 13,
+   "to": "2027-01-06"
+  }
+ }
+}
