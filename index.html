@@ -71,6 +71,14 @@ header label{color:#fff;display:flex;align-items:center;gap:10px;font-size:16px;
 
 [data-a=edit],[data-a=out],[data-a=newmeal],[data-a=newrec],[data-a=only],[data-a=delmeal],[data-a=deltrip],form[data-form=trip],header label{display:none!important}
 footer{padding:0 16px 40px;text-align:center;color:var(--mut);font-size:14px}
+
+nav .w{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}@media(max-width:640px){nav button{font-size:clamp(13px,3.9vw,16px);padding:0 1px}}
+.vcl{list-style:none;margin:8px 0;padding:0}.vcl li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.vn{font-weight:700;font-size:20px;color:var(--link)}.vcl .q{white-space:nowrap}
+.vf{display:flex;gap:4px}.vf button{min-width:44px;padding:4px}.vf button:disabled{opacity:.3}.vk{font-size:14px;color:var(--mut);margin:14px 0 6px}
+.vg{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px;align-items:center;min-height:52px;padding:4px 0;font-size:16px;color:var(--ink)}.vg select{margin:0}
+.vinvia{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:22px 0}.vnomi{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.vist li{margin-bottom:12px}.vsch{background:var(--soft);border-radius:8px;padding:14px;margin-top:10px}.li.vp{grid-template-columns:84px 1fr auto;align-items:center}.vsi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.vsi label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;color:var(--ink)}.vsi input{width:22px;min-height:22px;flex:none}
+.solovoto footer{display:none}
 </style></head><body>
 <div id="bg" aria-hidden="true"></div>
 <header><div class="w"><div><h1>da Chef Michel</h1><div class="luogo">Chamonix-Mont Blanc</div><div id="sub">29 dicembre – 6 gennaio</div></div><label><span>Persone a&nbsp;tavola</span><input id="ppl" inputmode="numeric"></label></div><div class="sky" role="img" aria-label="Aiguille du Midi con il Monte Bianco alle spalle"></div><div class="cloth"></div></header>
@@ -86,9 +94,9 @@ const vista=c=>{const o={...BASE[c],...(mio[c]||{})};for(const k in o)if(o[k]===
 const avvisa=c=>(subs[c]||[]).forEach(f=>f({docs:Object.entries(vista(c)).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}}));
 const scrivi=async(c,id,d)=>{if(!MIE.includes(c))throw 0;(mio[c]??={})[id]=d;try{localStorage.setItem(K,JSON.stringify(mio))}catch{}avvisa(c)};
 const db={collection:c=>({onSnapshot:f=>{(subs[c]??=[]).push(f);setTimeout(()=>avvisa(c))}}),doc:p=>{const[c,id]=p.split('/');return{set:d=>scrivi(c,id,JSON.parse(JSON.stringify(d))),delete:()=>scrivi(c,id,null)}}};
-window.claude={use:async n=>n==='db'?db:null};
 const nuovi=async()=>{try{const r=await fetch('https://raw.githubusercontent.com/micloc/da-chef-michel/dati/dati.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();if(d.recipes&&d.meals){BASE=d;Object.keys(subs).forEach(avvisa)}}catch{}};
-nuovi();document.addEventListener('visibilitychange',()=>document.hidden||nuovi());
+const primo=nuovi();window.claude={use:async n=>{await Promise.race([primo,new Promise(r=>setTimeout(r,4000))]);return n==='db'?db:null}};
+document.addEventListener('visibilitychange',()=>document.hidden||nuovi());
 }
 </script>
 <datalist id="names"></datalist>
@@ -208,7 +216,7 @@ function draw(){if(down){dirty=true;return}dirty=false;
   C=compute();const a=document.activeElement,f=a&&a.id&&a.matches('input,textarea,select')?{id:a.id,v:a.value,s:a.selectionStart,e:a.selectionEnd,t:a.tagName}:null;
   document.querySelectorAll('[data-d]').forEach(e=>drafts[e.id]=e.value);
   drawing=true;
-  $('tabs').innerHTML=Object.keys(V).map(t=>`<button data-a="tab" data-id="${t}"${t===tab?' aria-current="page"':''}>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+  $('tabs').innerHTML=schede().map(t=>`<button data-a="tab" data-id="${t}"${t===tab?' aria-current="page"':''}>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
   $('view').innerHTML=ready?V[tab]():'<p>Carico pasti e ricette…</p>';
   if(a!==$('ppl'))$('ppl').value=people();
   $('sub').textContent=dl(days()[0],{day:'numeric',month:'long'})+' – '+dl(days().at(-1),{day:'numeric',month:'long'});
@@ -292,6 +300,70 @@ async function start(d){if(d){tab=d.tab||tab;trip=d.trip||null;dlg=d.dlg||null;e
     if(!ready&&COL.every(k=>seen[k])){ready=true;clearTimeout(slow);draw()}else if(ready&&!same)draw();
   },()=>toast('Dati non leggibili in questo momento')));
 }
+/* ---- Votazione delle cene ---- */
+const VCAPO='2026-12-31',VFINE=Date.parse('2026-12-29T12:00:00+01:00'),VK='chef-voto';
+const vjs=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},vput=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const vurl=()=>{const u=set2().url||'';return/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)?u:''},set2=()=>S.settings?.voto||{};
+const vapi=async b=>{const r=await fetch(vurl(),{...(b?{method:'POST',body:JSON.stringify(b)}:{}),signal:AbortSignal.timeout(25000)}),j=await r.json();if(j.err)throw Object.assign(Error(j.err),{noto:1});return j};
+const vguaio=e=>e.noto?e.message:'Non riesco a collegarmi al servizio dei voti: controlla la connessione e riprova.';
+const vcene=()=>days().slice(0,-1),vlibere=()=>vcene().filter(d=>d!==VCAPO);
+const vgruppo=s=>{const i=C.T.indexOf(s),f=C.T[i+1]||'9999';return vlibere().filter(d=>d>=s&&d<f)};
+const vspesa=d=>C.T.filter(t=>t<=d).at(-1);
+const vaperta=(n=Date.now())=>C.T.find(s=>{const f=Date.parse(s+'T12:00:00+01:00');return f>VFINE&&n>=f-18*36e5&&n<f&&vgruppo(s).length});
+const vprossima=(n=Date.now())=>C.T.find(s=>{const f=Date.parse(s+'T12:00:00+01:00');return f>VFINE&&n<f-18*36e5&&vgruppo(s).length});
+const vinizio=()=>Date.now()<VFINE;
+const vpiatti=()=>{const no=set2().no||[];return vals('recipes').filter(r=>['primo','secondo'].includes(kd(r))&&!no.includes(r.id)).sort((a,b)=>a.name.localeCompare(b.name))};
+const vid=k=>{if(!k.startsWith('p:'))return k;const r=vals('recipes').find(r=>r.name.trim().toLowerCase()===k.slice(2));return r?r.id:k};
+const vnome=k=>k.startsWith('p:')?k[2].toUpperCase()+k.slice(3)+' (proposta)':S.recipes[k]?.name||'Ricetta eliminata';
+const vlungo=d=>dl(d,{weekday:'long',day:'numeric',month:'long'});
+let vd=null,vmsg='',vcar=false,vult=0;
+async function vleggi(f){if(!vurl()||vcar||(!f&&Date.now()-vult<45000))return;vcar=true;try{vd=await vchiedi();vmsg=''}catch(e){vmsg=vguaio(e);if(e.noto)vno?.()}vcar=false;vult=Date.now();if(VT.includes(tab))draw()}
+/* Punti: 10 al primo posto, 9 al secondo e così via. */
+const vpunti=()=>{const o={};Object.entries(vd?.piatti||{}).forEach(([k,[p,n]])=>{const q=o[vid(k)]??=[0,0];q[0]+=p;q[1]+=n});return Object.entries(o).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||vnome(a[0]).localeCompare(vnome(b[0])))};
+const vgiorno=d=>{const g=vd?.giorni||{},s=vspesa(d),x=g[s]&&Object.keys(g[s][d]||{}).length?g[s][d]:g.inizio?.[d]||{},o={};Object.entries(x).forEach(([k,n])=>o[vid(k)]=(o[vid(k)]||0)+n);return Object.entries(o).sort((a,b)=>b[1]-a[1]||vnome(a[0]).localeCompare(vnome(b[0])))};
+const vtab=chi=>{const l=vpunti();return l.length?`<ol class="vcl">${l.map(([k,[p,n]],i)=>`<li><span class="vn">${i+1}</span><div><b>${esc(vnome(k))}</b><div class="m">${n===1?'1 voto':n+' voti'}${chi?.(k)||''}</div></div><span class="q">${p} punti</span></li>`).join('')}</ol><p class="m">Ogni classifica dà 10 punti al primo piatto, 9 al secondo e così via.</p>`:`<p>${vd?'Ancora nessun voto.':vmsg?esc(vmsg):'Carico la classifica…'}</p>`};
+const vgg=(chi,extra)=>vlibere().map(d=>{const l=vgiorno(d);return`<section class="day"><div><h2>${esc(dl(d,{weekday:'long'}))}</h2><div class="m">${esc(dl(d,{day:'numeric',month:'long'}))}</div></div><div>${l.length?l.slice(0,4).map(([k,n])=>`<div class="li" style="grid-template-columns:1fr auto"><div><b>${esc(vnome(k))}</b>${chi?`<div class="m">${chi(k,d)}</div>`:''}</div><span class="q">${n===1?'1 voto':n+' voti'}</span></div>`).join(''):'<p class="m">Nessun voto per questa sera.</p>'}${extra?.(d)||''}</div></section>`}).join('');
+const VT=['voto','classifica'];let vio=vjs(VK,{}),vpin='',vatt=false;const vno=null,vchiedi=()=>vapi();
+const vtieni=()=>vput(VK,vio),vb=()=>vio.bozza??={rank:[],sug:'',cal:{}},vs=s=>(vio.spese??={})[s]??={cal:{}};
+const vok=k=>k==='proposta'?!!vb().sug:!!S.recipes[k];
+const vscelte=(v,conSug)=>{const r=vb().rank.filter(vok),nm=k=>k==='proposta'?vb().sug+' (la tua proposta)':S.recipes[k].name,P=vpiatti().map(x=>x.id),alt=[...(conSug&&vb().sug&&!r.includes('proposta')?['proposta']:[]),...P.filter(k=>!r.includes(k))],l=r.filter(k=>k!=='proposta'||conSug);
+  return`<option value="">Nessuna preferenza</option>${l.length?`<optgroup label="La tua classifica">${opt(Object.fromEntries(l.map(k=>[k,nm(k)])),v)}</optgroup>`:''}<optgroup label="Altri piatti">${opt(Object.fromEntries(alt.map(k=>[k,nm(k)])),v)}</optgroup>`};
+const vcal=(per,l,cal)=>l.map(d=>`<label class="vg"><span>${esc(dl(d,{weekday:'long',day:'numeric',month:'short'}))}</span>${d===VCAPO?'<b>Decide Chef Michel</b>':`<select id="vg-${per}-${d}" data-c="vg" data-per="${per}" data-id="${d}">${vscelte(cal[d]||'',per==='inizio')}</select>`}</label>`).join('');
+const ventra=()=>{if(!vd)return`<p>${vmsg?esc(vmsg):'Carico i nomi…'}</p>${vmsg?'<button data-a="vriprova">Riprova</button>':''}`;
+  if(!vio.nome||!vd.nomi.some(x=>x.n===vio.nome))return`<h2>Chi sei?</h2><p>Tocca il tuo nome per votare le cene.</p>${vd.nomi.length?`<div class="vnomi">${vd.nomi.map(x=>`<button data-a="vnome" data-id="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`:'<p>Chef Michel non ha ancora inserito i nomi: riprova più tardi.</p>'}`;
+  const g=vd.nomi.find(x=>x.n===vio.nome).pin;return`<h2>Ciao ${esc(vio.nome)}</h2><p>${g?'Scrivi il tuo PIN.':'Scegli un PIN di 4 cifre: ti serve per ritrovare il tuo voto da un altro telefono.'}</p><form data-form="vpin" class="row"><input id="vp" data-d inputmode="numeric" autocomplete="off" maxlength="4" style="width:120px" aria-label="PIN di 4 cifre" required><button class="go"${vatt?' disabled':''}>Entra</button><button type="button" class="tx" data-a="vesci">Non sono io</button></form>${vmsg?`<p role="alert"><b>${esc(vmsg)}</b></p>`:''}`};
+const vinvia=(per,o)=>`<div class="vinvia"><button class="go" data-a="vinvia" data-id="${per}"${vatt?' disabled':''}>${vatt?'Invio…':o.t?'Aggiorna il voto':'Invia il voto'}</button><span class="m" role="status">${vmsg?esc(vmsg):o.t?(o.mod?'Hai modifiche non ancora inviate.':'Voto ricevuto. Puoi cambiarlo fino alla chiusura.'):'Il voto conta solo dopo l’invio.'}</span></div>`;
+const vchi=()=>`<p class="m">Voti come <b>${esc(vio.nome)}</b> <button class="tx" data-a="vesci">Cambia nome</button></p>`;
+const VV={
+voto(){vleggi();if(!vio.pin)return ventra();
+  if(!vinizio()){const s=vaperta();if(!s){const p=vprossima();return`<h2>Votazione chiusa</h2><p>${p?'La prossima si apre '+esc(dl(iso(new Date(Date.parse(p+'T12:00:00+01:00')-24*36e5)),{weekday:'long',day:'numeric',month:'long'}))+' alle 18, per le cene di '+esc(vgruppo(p).map(d=>dl(d,{weekday:'long',day:'numeric'})).join(', '))+'.':'Non ci sono altre cene da votare.'}</p>${vchi()}`}
+    const o=vs(s);return`<h2>Cosa mangiamo?</h2><p>Scegli un piatto per ogni cena fino alla prossima spesa. Si chiude ${esc(vlungo(s))} alle 12.</p>${vcal(s,vgruppo(s),o.cal)}${vinvia(s,o)}${vchi()}`}
+  const b=vb(),r=b.rank.filter(vok),nm=k=>k==='proposta'?b.sug:S.recipes[k].name,P=vpiatti().filter(x=>!r.includes(x.id));
+  return`<h2>Vota le cene</h2><p>Hai tempo fino a martedì 29 dicembre alle 12.</p>${vchi()}
+  <h3>1. La tua classifica</h3><p class="m">Tocca i piatti che ti piacciono, dal preferito in giù. Al massimo 10.</p>
+  ${r.length?`<ol class="vcl">${r.map((k,i)=>`<li><span class="vn">${i+1}</span><b>${esc(nm(k))}</b><span class="vf"><button data-a="vsu" data-id="${esc(k)}" aria-label="Sposta su ${esc(nm(k))}"${i?'':' disabled'}>↑</button><button data-a="vgiu" data-id="${esc(k)}" aria-label="Sposta giù ${esc(nm(k))}"${i<r.length-1?'':' disabled'}>↓</button><button data-a="vtogli" data-id="${esc(k)}" aria-label="Togli ${esc(nm(k))}">✕</button></span></li>`).join('')}</ol>`:''}
+  ${r.length>=10?'<p class="m">Hai già scelto 10 piatti: togline uno per cambiarlo.</p>':[['primo','Primi'],['secondo','Secondi']].map(([k,t])=>{const l=P.filter(x=>kd(x)===k);return l.length?`<div class="vk">${t}</div><div class="row">${l.map(x=>`<button data-a="vpiu" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}).join('')}
+  <h3>2. Proponi una ricetta</h3><p class="m">Facoltativo: una sola, che non sia già in elenco.</p>
+  ${b.sug?`<div class="row"><b>${esc(b.sug)}</b>${r.includes('proposta')||r.length>=10?'':'<button data-a="vpiu" data-id="proposta">Metti in classifica</button>'}<button class="tx" data-a="vsugno">Togli</button></div>`:`<form class="row" data-form="vsug"><input id="v-sug" data-d maxlength="60" placeholder="Per esempio: fonduta" aria-label="La tua proposta" style="flex:1 1 200px;width:auto" required><button>Proponi</button></form>`}
+  <h3>3. Il tuo calendario</h3><p class="m">Quando vorresti mangiarli?</p>${vcal('inizio',vcene(),b.cal)}${vinvia('inizio',b)}`},
+classifica(){vleggi();return`<div class="row sp"><h2>I piatti più votati</h2><button class="tx" data-a="vriprova">Aggiorna</button></div>${vd?`<p class="m">${vd.votanti===1?'Ha votato 1 persona.':'Hanno votato '+vd.votanti+' persone.'}</p>`:''}${vtab()}${vd&&vd.votanti?'<h3>Sera per sera</h3>'+vgg():''}`}
+};
+Object.assign(V,VV);
+const schede=()=>{const T=['pasti','ricette','spesa','dispensa'],l=!vurl()?T:vinizio()?VT:[...T,...VT];document.body.classList.toggle('solovoto',l===VT);if(!l.includes(tab)&&ready)tab=l[0];return l};
+const vcambia=(per)=>{const o=per==='inizio'?vb():vs(per);if(o.t)o.mod=1;vmsg='';vtieni();draw()};
+const vsposta=(k,n)=>{const l=vb().rank=vb().rank.filter(vok),i=l.indexOf(k),j=i+n;if(i<0||j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];vcambia('inizio')};
+Object.assign(A,{vriprova:()=>{vmsg='';vleggi(true);draw()},vnome:n=>{vio={nome:n};vmsg='';vtieni();draw();$('vp')?.focus()},vesci:()=>{const o=[vio.bozza,...Object.values(vio.spese||{})];if(vio.pin&&o.some(x=>x&&(x.mod||(!x.t&&(x.rank?.length||Object.keys(x.cal||{}).length))))&&!confirm('Hai un voto non inviato: se cambi nome lo perdi. Continuo?'))return;vio={};vmsg='';delete drafts.vp;vtieni();draw()},
+vpiu:k=>{const l=vb().rank=vb().rank.filter(vok);if(l.length<10&&!l.includes(k))l.push(k);vcambia('inizio')},vtogli:k=>{vb().rank=vb().rank.filter(x=>x!==k);vcambia('inizio')},vsu:k=>vsposta(k,-1),vgiu:k=>vsposta(k,1),
+vsugno:()=>{const b=vb();b.sug='';b.rank=b.rank.filter(x=>x!=='proposta');for(const d in b.cal)if(b.cal[d]==='proposta')delete b.cal[d];vcambia('inizio')},
+vinvia:async per=>{if(vatt)return;const o=per==='inizio'?vb():vs(per),pulito=Object.fromEntries(Object.entries(o.cal).filter(([,k])=>vok(k)));if(!Object.keys(pulito).length&&!(per==='inizio'&&(o.rank.some(vok)||o.sug)))return toast('Scegli almeno un piatto');
+  vatt=true;vmsg='';o.mod=0;draw();try{const r=await vapi({a:'vota',nome:vio.nome,pin:vio.pin,per,rank:(o.rank||[]).filter(vok),sug:o.sug,cal:pulito});o.t=r.t;vd=r.tutti;vult=Date.now();toast('Voto inviato. Grazie!')}catch(e){o.mod=1;vmsg=vguaio(e);if(/PIN|Nome/.test(e.message)&&e.noto)delete vio.pin}
+  vatt=false;vtieni();draw()}});
+CH.vg=e=>{const p=e.dataset.per,o=p==='inizio'?vb():vs(p);if(e.value)o.cal[e.dataset.id]=e.value;else delete o.cal[e.dataset.id];vcambia(p)};
+F.vpin=async()=>{const pin=$('vp').value.trim();if(!/^\d{4}$/.test(pin)){vmsg='Il PIN è di 4 cifre';return draw()}if(vatt)return;vatt=true;vmsg='';draw();
+  try{const r=await vapi({a:'entra',nome:vio.nome,pin}),i=r.miei.inizio;vio.pin=pin;if(i)vio.bozza={rank:i.rank,sug:i.sug,cal:i.cal,t:i.t};vio.spese={};Object.entries(r.miei).forEach(([s,v])=>{if(s!=='inizio')vio.spese[s]={cal:v.cal,t:v.t}});drafts.vp='';if($('vp'))$('vp').value='';vtieni()}catch(e){vmsg=vguaio(e)}vatt=false;draw()};
+F.vsug=()=>{const t=$('v-sug').value.replace(/\s+/g,' ').trim();if(!t)return;const g=vals('recipes').find(r=>r.name.trim().toLowerCase()===t.toLowerCase());if(g&&vpiatti().some(x=>x.id===g.id))return toast('C’è già in elenco: toccala nella classifica');vb().sug=t;drafts['v-sug']='';$('v-sug').value='';vcambia('inizio')};
+setInterval(()=>{if(ready&&!document.hidden&&tab==='classifica')vleggi()},60000);
+hash();
 window.__test={compute,S,num,need,A,CH,draw};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
