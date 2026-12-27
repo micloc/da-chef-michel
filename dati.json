@@ -720,7 +720,9 @@
    "name": "Nuova ricetta",
    "kind": "primo",
    "base": 13,
-   "ing": [],
+   "ing": [
+    "Cous cous con Bouillon|1|pz|d"
+   ],
    "notes": "",
    "ok": false
   }
