@@ -715,6 +715,14 @@
    "notes": "Per 13 persone servono circa 1,6 kg di polpa pulita, cioè 2,3 kg con la buccia. Circa 20 minuti di cottura.",
    "ok": true,
    "url": "https://www.cucchiaio.it/ricetta/ricetta-vellutata-zucca/"
+  },
+  "my5j5qq5ct0o": {
+   "name": "Nuova ricetta",
+   "kind": "primo",
+   "base": 13,
+   "ing": [],
+   "notes": "",
+   "ok": false
   }
  },
  "meals": {
