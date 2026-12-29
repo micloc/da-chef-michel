@@ -721,6 +721,14 @@
    "ing": [],
    "notes": "",
    "ok": false
+  },
+  "my97n87d4mjk": {
+   "name": "Nuova ricetta",
+   "kind": "primo",
+   "base": 12,
+   "ing": [],
+   "notes": "",
+   "ok": false
   }
  },
  "meals": {
