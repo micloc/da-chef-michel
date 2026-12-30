@@ -103,7 +103,8 @@
     "Prezzemolo|0.975|pz|o",
     "Erba cipollina|0.975|pz|o",
     "Brodo di manzo|6500|ml|d",
-    "Sale e pepe|1|q.b.|d"
+    "Sale e pepe|1|q.b.|d",
+    "Spinaci|1|pz|o"
    ],
    "kind": "primo",
    "name": "Canederli in brodo",
